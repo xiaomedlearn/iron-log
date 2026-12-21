@@ -43,10 +43,10 @@
 <div class="eyebrow">PROGRAM BUILDER</div><h1 class="heading">训练计划</h1><p class="sub">先把你的训练安排整理起来。</p>
 <div class="card">
 <div class="section-head"><h2>公开计划资料库</h2><span class="pill">ONLINE SOURCES</span></div>
-<p class="muted small">收录公开页面中的计划信息与原始出处。点击来源查看原计划；受版权或登录限制的完整训练表不会复制到本站。</p>
+<p class="muted small">按训练门槛分层：零基础 / 入门、基础进阶、专项进阶。原作者计划保留原参数；本站自编简化模板会明确标注，不冒充原版计划。</p><p class="muted small">优先选择容易执行的动作、较少的训练日和循序渐进的负荷。可先从每周 2 次全身训练开始。</p>
 <div class="formgrid" style="margin-bottom:14px">
 <div class="field"><label>搜索计划</label><input id="catalog-search" placeholder="搜索名称、作者或关键词"></div>
-<div class="field"><label>计划分类</label><select id="catalog-category"><option value="">全部分类</option><option>力量举 / 基础力量</option><option>奥林匹克举重</option><option>增肌与综合力量</option></select></div>
+<div class="field"><label>计划分类</label><select id="catalog-category"><option value="">全部分类</option><option>零基础 / 入门</option><option>基础进阶</option><option>力量举 / 基础力量</option><option>奥林匹克举重</option><option>增肌与综合力量</option></select></div>
 </div>
 <div id="catalog-list"></div>
 </div>
@@ -71,6 +71,10 @@
 </main></div><div class="foot">IRON LOG · VERSION 1.0 · YOUR DATA, YOUR PROGRESS.</div></div>
 <script>
 const catalogPrograms=[
+{name:"IRON LOG 零基础全身训练（简化模板）",category:"零基础 / 入门",author:"IRON LOG 编辑整理（非外部原版计划）",weeks:"建议先执行 6–8 周，再评估",days:"每周 2 天，间隔至少 1 天",level:"零基础 / 久未训练者",access:"本站自编模板",status:"训练原则有指南支持；模板为编辑整理，非临床处方",evidence:"ACSM 2026 阻力训练立场声明强调规律参与、训练主要肌群每周至少 2 次，并指出复杂周期化并非普通健身者必需；NHS 建议从较低训练量开始逐步增加。指南支持一般原则，不代表逐项验证本模板。",detail:"A/B 两天交替：每次选 5–6 个动作，每个动作先做 2 组 × 8–12 次；优先器械或稳定动作。每组结束保留约 2–4 次余力，不追求力竭。动作示例：腿举或箱式深蹲、器械胸推、坐姿划船、臀桥或轻重量髋铰链、下拉、平板支撑。",url:"https://acsm.org/resistance-training-guidelines-update-2026/",check:"https://www.nhs.uk/live-well/exercise/strength-exercises/"},
+{name:"StrongLifts 5×5",category:"基础进阶",author:"Mehdi / StrongLifts",weeks:"未固定标注周期，按表现逐步进阶",days:"每周 3 天，A/B 交替",level:"新手或重新开始训练者；需学习杠铃动作",access:"作者公开计划说明",status:"作者原始说明已核；训练原则与指南方向一致",evidence:"StrongLifts 官方计划页公开 A/B 两套训练、每周三练、起始重量和加重规则；ACSM 2026 指南支持规律训练与个体化，但不专门验证 StrongLifts 5×5 的具体编排。",detail:"A：深蹲 5×5、卧推 5×5、杠铃划船 5×5。B：深蹲 5×5、肩推 5×5、硬拉 1×5。每周隔天训练并交替 A/B。原版组次较多，零基础者应先确认动作能力与恢复情况；不适合直接照搬重重量。",url:"https://stronglifts.com/stronglifts-5x5/workout-program/",check:"https://acsm.org/resistance-training-guidelines-update-2026/"},
+{name:"Muscle & Strength Full Body Workout Routine",category:"基础进阶",author:"Muscle & Strength",weeks:"文章未明确固定周期",days:"每周 3 天",level:"初学者 / 早期进阶",access:"免费公开训练表",status:"原始训练表已核；独立逐项验证不足",evidence:"Muscle & Strength 原始页面说明适合 beginner 与 early intermediate、每周三练，并展示动作与组次。ACSM 2026 指南支持训练频率按目标与个体情况调整，但不是对该训练表的独立验证。",detail:"三日全身训练，包含复合动作和辅助动作；原文部分动作使用递增热身组加工作组。动作和组次请以原文为准，不要把热身组误算为正式工作组。",url:"https://www.muscleandstrength.com/workouts/muscle-strength-full-body-workout-routine",check:"https://acsm.org/resistance-training-guidelines-update-2026/"}
+
 {name:"General Cycle",category:"奥林匹克举重",author:"Greg Everett / Catalyst Athletics",weeks:"8 周",days:"每周 5 天",level:"未标注",access:"免费页面",status:"基本信息交叉确认",evidence:"Catalyst 官方计划页列出周期、频率和样例；TrainHeroic 的 Greg Everett 项目页也列出 8 周、每周 5 天。两处可核对基本信息，但完整训练表仍以官方页面为准。",detail:"低至中等训练量、适中强度；官方页面提供部分周训练样例。",url:"https://www.catalystathletics.com/olympic-weightlifting-training-program/34/General-Cycle/",check:"https://marketplace.trainheroic.com/workout-plan/program/everett-program-1621963339"},
 {name:"Simple Strength Cycle",category:"奥林匹克举重",author:"Greg Everett / Catalyst Athletics",weeks:"5 周",days:"每周 5 天",level:"未标注",access:"免费页面",status:"官方来源已核，独立验证不足",evidence:"Catalyst Athletics 官方计划页列出 5 周、每周 5 天及第一周样例；目前未找到足够独立来源核对完整训练表。",detail:"以奥举一般力量为重点，同时安排抓举与挺举；不可将样例周当作完整计划。",url:"https://www.catalystathletics.com/olympic-weightlifting-training-program/30/Simple-Strength-Cycle/"},
 {name:"Classic Cycle 2",category:"奥林匹克举重",author:"Greg Everett / Catalyst Athletics",weeks:"5 周",days:"每周 5 天",level:"未标注",access:"免费页面",status:"官方来源已核，独立验证不足",evidence:"Catalyst Athletics 官方计划页列出 5 周、每周 5 天、拉力重点及第一周训练样例；完整计划参数未做独立来源复核。",detail:"侧重抓举、挺举表现与拉力发展；页面样例包括抓举、挺举、拉力和前蹲。",url:"https://www.catalystathletics.com/olympic-weightlifting-training-program/35/Classic-Cycle-2/"},
