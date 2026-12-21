@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><title>IRON LOG — Training, tracked.</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--panel:#15171c;--panel2:#1c1f26;--line:#292d36;--muted:#9299a6;--text:#f5f6f8;--accent:#c6f36b;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{font-weight:850;letter-spacing:.13em;font-size:20px}.brand span{color:var(--accent)}.top small{color:var(--muted)}.layout{display:grid;grid-template-columns:210px 1fr;gap:28px}.nav{display:flex;flex-direction:column;gap:7px}.nav button{border:0;text-align:left;color:var(--muted);background:transparent;padding:12px 14px;border-radius:12px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.nav button.active:before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin:0 10px 2px 0}.content{min-width:0}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.18em;font-weight:700}.heading{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:5px 0 4px}.sub{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.metric-label{color:var(--muted);font-size:12px}.metric{font-size:29px;font-weight:750;letter-spacing:-.04em;margin-top:7px}.metric em{font-size:12px;color:var(--muted);font-style:normal;font-weight:500}.section{margin-top:18px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section-head h2{font-size:16px;margin:0}.primary{background:var(--accent);color:#10130b;border:0;border-radius:11px;padding:10px 15px;font-weight:750}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px}.danger{color:var(--red)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.muted{color:var(--muted)}.empty{color:var(--muted);padding:22px 0;text-align:center}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0e1014;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.pill{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:4px 8px;color:var(--muted)}.hidden{display:none!important}.foot{margin-top:30px;color:#69717e;font-size:11px;text-align:center}.record-title{font-weight:650}.small{font-size:12px}.tabs-note{color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:720px){.app{padding:20px 15px 45px}.layout{grid-template-columns:1fr;gap:16px}.nav{flex-direction:row;overflow:auto;padding-bottom:4px}.nav button{white-space:nowrap;padding:9px 12px}.grid{grid-template-columns:repeat(2,1fr)}.grid .card:last-child{grid-column:1/-1}.top{margin-bottom:22px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand">IRON <span>LOG</span></div><small>TRAINING, TRACKED.</small></header>
+<div class="layout">
+<nav class="nav" aria-label="主导航">
+<button class="active" data-page="overview">总览</button><button data-page="training">训练记录</button><button data-page="plans">训练计划</button><button data-page="body">身体数据</button><button data-page="nutrition">饮食记录</button><button data-page="backup">数据管理</button>
+</nav>
+<main class="content">
+<section id="page-overview">
+<div class="eyebrow">YOUR TRAINING SPACE</div><h1 class="heading">保持记录，持续变强。</h1><p class="sub" id="today"></p>
+<div class="grid">
+<div class="card"><div class="metric-label">训练次数</div><div class="metric" id="m-sessions">0</div></div>
+<div class="card"><div class="metric-label">累计训练容量</div><div class="metric" id="m-volume">0 <em>kg</em></div></div>
+<div class="card"><div class="metric-label">最近体重</div><div class="metric" id="m-weight">— <em>kg</em></div></div>
+</div>
+<div class="section card"><div class="section-head"><h2>最近训练</h2><button class="secondary" data-go="training">查看全部</button></div><div id="recent"></div></div>
+<div class="section card"><div class="section-head"><h2>快捷记录</h2><span class="pill">LOCAL STORAGE</span></div><div class="actions"><button class="primary" data-go="training">＋ 记录训练</button><button class="secondary" data-go="body">记录体重</button><button class="secondary" data-go="nutrition">记录饮食</button></div></div>
+</section>
+<section id="page-training" class="hidden">
+<div class="eyebrow">WORKOUT JOURNAL</div><h1 class="heading">训练记录</h1><p class="sub">记录每一次训练，追踪力量进步。</p>
+<div class="card"><div class="section-head"><h2>添加训练</h2><span class="pill">KG</span></div>
+<form id="training-form"><div class="formgrid">
+<div class="field"><label>训练日期</label><input type="date" name="date" required></div>
+<div class="field"><label>训练动作</label><select name="exercise"><option>深蹲</option><option>卧推</option><option>硬拉</option><option>罗马尼亚硬拉</option><option>肩推</option><option>引体向上</option><option>划船</option><option>其他</option></select></div>
+<div class="field"><label>重量（kg）</label><input name="weight" type="number" min="0" step=".5" placeholder="例如 100" required></div>
+<div class="field"><label>次数（每组）</label><input name="reps" type="number" min="1" step="1" placeholder="例如 5" required></div>
+<div class="field"><label>组数</label><input name="sets" type="number" min="1" step="1" value="3" required></div>
+<div class="field"><label>备注（选填）</label><input name="note" placeholder="动作感受、RPE 等"></div>
+</div><div class="actions"><button class="primary">保存训练</button></div></form></div>
+<div class="section card"><div class="section-head"><h2>全部训练</h2><span class="pill" id="training-count">0 条</span></div><div id="training-list"></div></div>
+</section>
+<section id="page-plans" class="hidden">
+<div class="eyebrow">PROGRAM BUILDER</div><h1 class="heading">训练计划</h1><p class="sub">先把你的训练安排整理起来。</p>
+<div class="card"><form id="plan-form"><div class="formgrid"><div class="field"><label>计划名称</label><input name="name" placeholder="例如：力量基础计划" required></div><div class="field"><label>训练日</label><select name="day"><option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option></select></div><div class="field full"><label>训练内容</label><textarea name="content" rows="3" placeholder="例如：深蹲 5×5；卧推 4×8"></textarea></div></div><div class="actions"><button class="primary">添加计划</button></div></form></div>
+<div class="section card"><div class="section-head"><h2>我的安排</h2></div><div id="plan-list"></div></div>
+</section>
+<section id="page-body" class="hidden">
+<div class="eyebrow">BODY METRICS</div><h1 class="heading">身体数据</h1><p class="sub">持续记录，观察长期变化。</p>
+<div class="card"><form id="body-form"><div class="formgrid"><div class="field"><label>日期</label><input type="date" name="date" required></div><div class="field"><label>体重（kg）</label><input type="number" name="weight" min="0" step=".1" placeholder="例如 75.5" required></div></div><div class="actions"><button class="primary">保存数据</button></div></form></div>
+<div class="section card"><div class="section-head"><h2>体重记录</h2></div><div id="body-list"></div></div>
+</section>
+<section id="page-nutrition" class="hidden">
+<div class="eyebrow">FOOD JOURNAL</div><h1 class="heading">饮食记录</h1><p class="sub">简单记录食物与营养摄入。</p>
+<div class="card"><form id="food-form"><div class="formgrid"><div class="field"><label>日期</label><input type="date" name="date" required></div><div class="field"><label>餐次</label><select name="meal"><option>早餐</option><option>午餐</option><option>晚餐</option><option>加餐</option></select></div><div class="field full"><label>食物内容</label><input name="food" placeholder="例如：鸡蛋 3 个、紫薯 150g" required></div><div class="field"><label>热量（kcal，可选）</label><input name="calories" type="number" min="0" placeholder="不清楚可留空"></div><div class="field"><label>蛋白质（g，可选）</label><input name="protein" type="number" min="0" step=".1" placeholder="不清楚可留空"></div></div><div class="actions"><button class="primary">保存饮食</button></div></form></div>
+<div class="section card"><div class="section-head"><h2>饮食日志</h2></div><div id="food-list"></div></div>
+</section>
+<section id="page-backup" class="hidden">
+<div class="eyebrow">YOUR DATA</div><h1 class="heading">数据管理</h1><p class="sub">数据保存在当前浏览器中，不会自动同步到其他设备。</p>
+<div class="card"><h2>备份与恢复</h2><p class="muted small">建议定期导出备份。更换浏览器、清除网站数据或更换设备前，请先导出。</p><div class="actions"><button class="primary" id="export">导出全部数据</button><label class="secondary" for="import-file">导入备份</label><input id="import-file" class="hidden" type="file" accept="application/json"></div></div>
+<div class="section card"><h2>存储说明</h2><p class="muted small">IRON LOG V1 使用浏览器 localStorage 保存训练、计划、体重和饮食记录。当前版本没有云端账号与自动同步功能。</p><button class="secondary danger" id="clear">清空本机全部数据</button></div>
+</section>
+</main></div><div class="foot">IRON LOG · VERSION 1.0 · YOUR DATA, YOUR PROGRESS.</div></div>
+<script>
+const KEY='iron-log-v1';
+const blank={training:[],plans:[],body:[],food:[]};
+function load(){try{return {...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...blank}}}
+let db=load();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function dateInput(form){form.querySelector('[name=date]').value=today()}
+function show(page){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!=='page-'+page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+document.querySelector('#today').textContent=new Intl.DateTimeFormat('zh-CN',{dateStyle:'full'}).format(new Date());
+const trainingForm=document.querySelector('#training-form');dateInput(trainingForm);
+trainingForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(trainingForm);db.training.unshift({id:crypto.randomUUID(),date:f.get('date'),exercise:f.get('exercise'),weight:+f.get('weight'),reps:+f.get('reps'),sets:+f.get('sets'),note:f.get('note')});trainingForm.reset();dateInput(trainingForm);save()});
+const planForm=document.querySelector('#plan-form');
+planForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(planForm);db.plans.unshift({id:crypto.randomUUID(),name:f.get('name'),day:f.get('day'),content:f.get('content')});planForm.reset();save()});
+const bodyForm=document.querySelector('#body-form');dateInput(bodyForm);
+bodyForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(bodyForm);db.body.unshift({id:crypto.randomUUID(),date:f.get('date'),weight:+f.get('weight')});bodyForm.reset();dateInput(bodyForm);save()});
+const foodForm=document.querySelector('#food-form');dateInput(foodForm);
+foodForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(foodForm);db.food.unshift({id:crypto.randomUUID(),date:f.get('date'),meal:f.get('meal'),food:f.get('food'),calories:f.get('calories'),protein:f.get('protein')});foodForm.reset();dateInput(foodForm);save()});
+function remove(type,id){if(confirm('确定删除这条记录吗？')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+function itemRow(title,detail,type,id){return '<div class="row"><div><div class="record-title">'+title+'</div><div class="muted small">'+detail+'</div></div><button class="secondary danger small" data-remove="'+type+':'+id+'">删除</button></div>'}
+function render(){
+const volume=db.training.reduce((s,x)=>s+x.weight*x.reps*x.sets,0);
+document.querySelector('#m-sessions').textContent=db.training.length;
+document.querySelector('#m-volume').innerHTML=Math.round(volume).toLocaleString()+' <em>kg</em>';
+const latest=[...db.body].sort((a,b)=>b.date.localeCompare(a.date))[0];
+document.querySelector('#m-weight').innerHTML=(latest?latest.weight:'—')+' <em>kg</em>';
+const recent=db.training.slice(0,4);
+document.querySelector('#recent').innerHTML=recent.length?recent.map(x=>'<div class="row"><div><div class="record-title">'+esc(x.exercise)+' · '+x.weight+' kg</div><div class="muted small">'+esc(x.date)+' · '+x.sets+' 组 × '+x.reps+' 次</div></div><span class="pill">'+Math.round(x.weight*x.reps*x.sets)+' kg</span></div>').join(''):'<div class="empty">还没有训练记录，开始记录你的第一次训练吧。</div>';
+document.querySelector('#training-count').textContent=db.training.length+' 条';
+document.querySelector('#training-list').innerHTML=db.training.length?db.training.map(x=>itemRow(esc(x.exercise)+' · '+x.weight+' kg',esc(x.date)+' · '+x.sets+' 组 × '+x.reps+' 次'+(x.note?' · '+esc(x.note):''),'training',x.id)).join(''):'<div class="empty">暂无训练记录</div>';
+document.querySelector('#plan-list').innerHTML=db.plans.length?db.plans.map(x=>itemRow(esc(x.name)+' <span class="pill">'+esc(x.day)+'</span>',esc(x.content),'plans',x.id)).join(''):'<div class="empty">还没有训练计划</div>';
+document.querySelector('#body-list').innerHTML=db.body.length?db.body.map(x=>itemRow(x.weight+' kg',esc(x.date),'body',x.id)).join(''):'<div class="empty">暂无身体数据</div>';
+document.querySelector('#food-list').innerHTML=db.food.length?db.food.map(x=>itemRow(esc(x.meal)+' · '+esc(x.food),esc(x.date)+(x.calories?' · '+x.calories+' kcal':'')+(x.protein?' · 蛋白质 '+x.protein+'g':''),'food',x.id)).join(''):'<div class="empty">暂无饮食记录</div>';
+document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const [t,id]=b.dataset.remove.split(':');remove(t,id)});
+}
+document.querySelector('#export').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iron-log-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+document.querySelector('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.training)||!Array.isArray(data.plans)||!Array.isArray(data.body)||!Array.isArray(data.food))throw Error();if(confirm('导入将替换当前浏览器中的全部 IRON LOG 数据，确定继续吗？')){db={...blank,...data};save();alert('数据导入成功')}}catch(err){alert('文件格式不正确，无法导入')}e.target.value=''};
+document.querySelector('#clear').onclick=()=>{if(confirm('确定清空当前浏览器中的所有 IRON LOG 数据？此操作无法撤销。')){db={...blank};save()}};
+render();
+</script></body></html>
