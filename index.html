@@ -70,6 +70,19 @@
 </section>
 </main></div><div class="foot">IRON LOG · VERSION 1.0 · YOUR DATA, YOUR PROGRESS.</div></div>
 <script>
+/* 备用导航：即使后续某个功能报错，页面栏目仍可切换 */
+document.addEventListener('click',function(event){
+  const button=event.target.closest('[data-page],[data-go]');
+  if(!button)return;
+  const page=button.getAttribute('data-page')||button.getAttribute('data-go');
+  if(!page)return;
+  document.querySelectorAll('main section').forEach(function(section){
+    section.classList.toggle('hidden',section.id!=='page-'+page);
+  });
+  document.querySelectorAll('.nav button').forEach(function(navButton){
+    navButton.classList.toggle('active',navButton.getAttribute('data-page')===page);
+  });
+},true);
 const catalogPrograms=[
 {name:"IRON LOG 零基础全身训练（简化模板）",category:"零基础 / 入门",author:"IRON LOG 编辑整理（非外部原版计划）",weeks:"建议先执行 6–8 周，再评估",days:"每周 2 天，间隔至少 1 天",level:"零基础 / 久未训练者",access:"本站自编模板",status:"训练原则有指南支持；模板为编辑整理，非临床处方",evidence:"ACSM 2026 阻力训练立场声明强调规律参与、训练主要肌群每周至少 2 次，并指出复杂周期化并非普通健身者必需；NHS 建议从较低训练量开始逐步增加。指南支持一般原则，不代表逐项验证本模板。",detail:"A/B 两天交替：每次选 5–6 个动作，每个动作先做 2 组 × 8–12 次；优先器械或稳定动作。每组结束保留约 2–4 次余力，不追求力竭。动作示例：腿举或箱式深蹲、器械胸推、坐姿划船、臀桥或轻重量髋铰链、下拉、平板支撑。",url:"https://acsm.org/resistance-training-guidelines-update-2026/",check:"https://www.nhs.uk/live-well/exercise/strength-exercises/"},
 {name:"StrongLifts 5×5",category:"基础进阶",author:"Mehdi / StrongLifts",weeks:"未固定标注周期，按表现逐步进阶",days:"每周 3 天，A/B 交替",level:"新手或重新开始训练者；需学习杠铃动作",access:"作者公开计划说明",status:"作者原始说明已核；训练原则与指南方向一致",evidence:"StrongLifts 官方计划页公开 A/B 两套训练、每周三练、起始重量和加重规则；ACSM 2026 指南支持规律训练与个体化，但不专门验证 StrongLifts 5×5 的具体编排。",detail:"A：深蹲 5×5、卧推 5×5、杠铃划船 5×5。B：深蹲 5×5、肩推 5×5、硬拉 1×5。每周隔天训练并交替 A/B。原版组次较多，零基础者应先确认动作能力与恢复情况；不适合直接照搬重重量。",url:"https://stronglifts.com/stronglifts-5x5/workout-program/",check:"https://acsm.org/resistance-training-guidelines-update-2026/"},
